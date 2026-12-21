@@ -1,0 +1,23 @@
+@font-face {
+  font-family: Archivo;
+  src: url('./archivo.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 100%;
+  font-display: swap;
+}
+
+/* Local font with the same proportions, so nothing moves when Archivo arrives. */
+@font-face {
+  font-family: 'Archivo Fallback';
+  src: local('Arial Narrow Bold'), local('Arial Bold'), local('Roboto Condensed Bold');
+  size-adjust: 96%;
+  ascent-override: 88%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
+/* macOS thickens light text on a dark page; greyscale smoothing keeps it sharp. */
+:root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

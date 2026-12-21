@@ -1,0 +1,43 @@
+@import './shared/fonts/fonts.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: clamp(20px, 4vw, 64px);
+  font:
+    400 1.125rem/1.45 Archivo,
+    'Archivo Fallback',
+    sans-serif;
+  background: #fff;
+  color: #000;
+}
+h1 {
+  font-size: min(15vw, 9rem);
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  text-wrap: balance;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  margin-top: 36px;
+  padding: 0 30px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  text-decoration: none;
+  border-radius: 999px;
+}
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}

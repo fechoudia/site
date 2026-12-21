@@ -1,0 +1,468 @@
+/* A conversation window: sidebar of agents, bubbles, files, approval card. */
+.chat {
+  --side: #ff309b;
+  position: relative;
+  display: grid;
+  grid-template-columns: 5.4em minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  font:
+    400 clamp(12.5px, 1.02vw, 15px) / 1.45 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-stretch: normal;
+  letter-spacing: 0;
+  text-align: left;
+  color: #ececec;
+  background: #0d0d0d;
+  border-radius: 0.9em;
+  box-shadow: 0 0 0 1px #2b2b2b;
+}
+.chat-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5em;
+  padding: 3.6em 0 1em;
+  background: #131313;
+  border-right: 1px solid #1f1f1f;
+  border-radius: 0.9em 0 0 0.9em;
+}
+.chat-side::before {
+  content: '';
+  position: absolute;
+  top: 1.1em;
+  left: 1.05em;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow:
+    1.25em 0 #febc2e,
+    2.5em 0 #28c840;
+}
+.chat-side img {
+  box-sizing: content-box;
+  width: 2.5em;
+  height: 2.5em;
+  padding: 0.4em;
+  border-radius: 0.75em;
+}
+.chat-side .on {
+  background: #2a2a2a;
+}
+.chat-you {
+  margin-top: auto;
+  width: 2.5em;
+  height: 2.5em;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #2a2a2a;
+  color: #bdbdbd;
+  font-size: 0.82em;
+  font-weight: 600;
+}
+.chat-main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 0 1.2em 1em;
+  transform-style: preserve-3d;
+}
+.chat-top {
+  position: absolute;
+  z-index: 1;
+  inset: 0.75em 1em auto;
+  display: flex;
+}
+.chat-who,
+.chat-share {
+  padding: 0.5em 1.1em;
+  border-radius: 2em;
+  background: #1f1f1f;
+  box-shadow: 0 0 0 1px #2e2e2e;
+  font-weight: 500;
+}
+/* Centred from a fixed point, so a longer or shorter name never moves the layout. */
+.chat-who {
+  position: relative;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-left: 0.7em;
+  translate: -50%;
+  white-space: nowrap;
+}
+.chat-who:empty {
+  display: none;
+}
+.chat-who img {
+  width: 1.5em;
+  height: 1.5em;
+}
+.chat-share {
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+.chat-log {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: min(100%, 56em);
+  margin-inline: auto;
+  padding-top: 4em;
+}
+/* Older messages fade out under the name at the top. */
+.chat.play .chat-log::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 4.4em;
+  background: linear-gradient(#0d0d0d 45%, #0d0d0d00);
+}
+.chat-feed {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45em;
+}
+.chat-feed > li {
+  max-width: 74%;
+}
+.chat-feed > .me {
+  align-self: flex-end;
+  margin-block: 0.7em;
+}
+.msg {
+  padding: 0.75em 0.9em;
+  border-radius: 1em;
+  background: #1f1f1f;
+}
+.msg.me {
+  background: #1a73e8;
+  color: #fff;
+}
+.msg ul {
+  list-style: disc;
+  margin: 0.55em 0 0;
+  padding-left: 1.4em;
+}
+.msg ul li + li {
+  margin-top: 0.3em;
+}
+.msg ::marker {
+  color: #8a8a8a;
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+  width: 24em;
+  margin-block: 0.45em;
+  padding: 1em 1.2em;
+  border-radius: 1.3em;
+  background: #1f1f1f;
+}
+.file svg {
+  flex: none;
+  width: 2.3em;
+  height: 2.6em;
+}
+.file b,
+.file small {
+  display: block;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.file b {
+  font-weight: 500;
+}
+.file small {
+  font-size: 0.9em;
+  color: #9a9a9a;
+}
+.file div {
+  min-width: 0;
+}
+.shot svg {
+  display: block;
+  width: 7.2em;
+  height: auto;
+  border-radius: 0.5em;
+}
+.ask {
+  width: 74%;
+  margin-block: 0.45em;
+  padding: 1.1em 1.2em;
+}
+.ask em {
+  display: block;
+  font-style: normal;
+  font-weight: 500;
+  color: #a6a6a6;
+}
+.ask span {
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  margin-top: 1.1em;
+}
+.ask i {
+  width: 1.9em;
+  height: 1.9em;
+  display: grid;
+  place-items: center;
+  border-radius: 0.45em;
+  background: #1a73e8;
+  font-style: normal;
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.chat-input {
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  width: min(100%, 56em);
+  margin: 0.9em auto 0;
+  padding: 0.5em 0.55em;
+  border-radius: 1.7em;
+  background: #1c1c1c;
+  box-shadow: 0 0 0 1px #282828;
+  color: #7c7c7c;
+  transform: translateZ(22px);
+}
+.chat-input span {
+  flex: 1;
+}
+.chat-input svg {
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+}
+
+/* Before anyone is selected: no name, no colour, no conversation. */
+
+.chat.idle .chat-who,
+.chat.idle .chat-input span,
+.chat.idle .shift {
+  visibility: hidden;
+}
+.chat.idle .chat-side .on {
+  background: none;
+}
+/* One stretch of the day: its hour, the agent on duty and their conversation. */
+.shift header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.6em;
+  margin: 1.4em 0 0.7em;
+  font-family: Archivo, 'Archivo Fallback', sans-serif;
+}
+.shift header b {
+  font-size: 2em;
+  font-weight: 800;
+  font-stretch: 74%;
+}
+.shift h3 {
+  font-size: 1.3em;
+  color: var(--side);
+}
+.chat .shift header p {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  font-size: 1em;
+  line-height: 1.45;
+  color: #9a9a9a;
+  font-family: system-ui, sans-serif;
+  font-weight: 400;
+  font-stretch: normal;
+  letter-spacing: 0;
+}
+.ticks {
+  display: none;
+}
+
+/* With motion there is one hour at a time: the clock stands beside the window and the agents take turns in it. */
+.chat.live {
+  height: 100%;
+  box-shadow: 0 0 0 1px #2b2b2b;
+}
+.chat.live .chat-log {
+  position: static;
+}
+.chat.live .chat-feed {
+  position: absolute;
+  inset: 4.2em 1.2em 4.8em;
+  overflow: hidden;
+}
+.chat.live .shift:not(.on) {
+  visibility: hidden;
+}
+.chat.live .shift header,
+.chat.live .ticks {
+  position: absolute;
+  right: calc(100% + 5.4em + 4vw);
+  width: 31vw; /* the hour is sized to fit this: the box must not be capped, or the hour runs into the window */
+}
+.chat.live .shift header {
+  top: 44%;
+  display: block;
+  margin: 0;
+  translate: 0 -50%;
+  transition:
+    opacity 0.35s,
+    translate 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chat.live .shift:not(.in) header {
+  opacity: 0;
+  translate: 0 calc(-50% + 3em);
+}
+.chat.live .shift header b {
+  display: block;
+  font-size: min(13.5vw, 27svh);
+  line-height: 0.86;
+  letter-spacing: -0.035em;
+  color: #fff;
+  white-space: nowrap;
+}
+.chat.live .shift h3 {
+  margin-top: 0.5em;
+  font-size: min(2.6vw, 5svh);
+  line-height: 1;
+}
+.chat.live .shift header p {
+  margin-top: 0.5em;
+  max-width: 460px;
+  font-size: max(1rem, min(1.25vw, 2.6svh));
+}
+.chat.live .ticks {
+  top: 78%;
+  display: flex;
+  gap: 8px;
+}
+/* No bars before the first hour is on. */
+.chat.live .ticks {
+  transition: opacity 0.35s;
+}
+.chat.live:not(:has(.shift.in)) .ticks {
+  opacity: 0;
+}
+.ticks i {
+  flex: 1;
+  max-width: 64px;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(var(--side) 0 0) 0 / calc(var(--p, 0) * 100%) 100% no-repeat #222;
+}
+/* When the conversation is taller than the window, it moves up to keep the newest message in view. */
+.chat.live .chat-feed > li {
+  translate: 0 calc(var(--shift, 0) * -1px);
+  transform-origin: 0 100%;
+  transition:
+    opacity 0.3s,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    translate 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.chat.live .chat-feed > .me {
+  transform-origin: 100% 100%;
+}
+.chat.live .chat-feed > .off {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1.4em) scale(0.9);
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    visibility 0s 0.2s;
+}
+.chat-side img,
+.ask span {
+  transition:
+    background-color 0.25s,
+    scale 0.3s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.chat.handover .chat-side img,
+.chat-side .away {
+  opacity: 0;
+  scale: 0.4;
+  transition: none;
+}
+.ask span {
+  width: fit-content;
+  margin-left: -0.5em;
+  padding: 0.35em 0.5em;
+  border-radius: 0.6em;
+}
+.ask.pressed span {
+  background: #1a73e88c;
+  scale: 0.95;
+}
+
+@media (max-width: 760px) {
+  .chat {
+    grid-template-columns: minmax(0, 1fr);
+    font-size: 13.5px;
+  }
+  .chat-side,
+  .chat-share {
+    display: none;
+  }
+  .chat-main {
+    padding: 0 0.8em 0.8em;
+  }
+  .chat-feed > li,
+  .ask {
+    max-width: 88%;
+  }
+  .ask {
+    width: 88%;
+  }
+  .file {
+    width: 19em;
+  }
+  .chat.live .chat-feed {
+    inset: 4.2em 0.8em 4.6em;
+  }
+  .chat.live .shift header,
+  .chat.live .ticks {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
+  .chat.live .shift header {
+    top: auto;
+    bottom: calc(100% + 30px);
+    translate: none;
+  }
+  .chat.live .shift:not(.in) header {
+    translate: 0 2em;
+  }
+  .chat.live .shift header b {
+    font-size: min(26vw, 13svh);
+  }
+  .chat.live .shift h3 {
+    margin-top: 0.3em;
+    font-size: 1.5rem;
+  }
+  .chat.live .shift header p {
+    margin-top: 0.3em;
+    font-size: 0.9375rem;
+  }
+  .chat.live .ticks {
+    top: auto;
+    bottom: calc(100% + 12px);
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.vercel/
+.env*
+.DS_Store
+*.log
+
+# Local tooling
+.claude/
+.impeccable/

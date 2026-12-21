@@ -1,0 +1,1412 @@
+@import '../shared/fonts/fonts.css';
+@import '../shared/chat/chat.css';
+:root {
+  --pad: clamp(20px, 4vw, 64px);
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav: #000;
+  --nav-bg: #fff;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  background: #fff;
+  -webkit-text-size-adjust: 100%;
+}
+html.dark {
+  --nav: #fff;
+  --nav-bg: #000;
+}
+/* The fixed button sits at the bottom of the screen, which can turn dark before the header does. */
+.dock {
+  --nav: #000;
+  --nav-bg: #fff;
+}
+.dark-below .dock {
+  --nav: #fff;
+  --nav-bg: #000;
+}
+body {
+  font:
+    400 1.125rem/1.45 Archivo,
+    'Archivo Fallback',
+    sans-serif;
+  color: #000;
+  overflow-x: clip;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+h1,
+h2,
+h3,
+.type-3d {
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+.type-3d span {
+  display: block;
+  white-space: nowrap;
+  width: fit-content;
+}
+.type-3d.thin {
+  font-weight: 200;
+}
+.webgl .type-3d {
+  color: transparent;
+}
+ol,
+ul {
+  list-style: none;
+  padding: 0;
+}
+.skip {
+  position: fixed;
+  left: 12px;
+  top: 0;
+  transform: translateY(-110%);
+  z-index: 9;
+  background: #000;
+  color: #fff;
+  padding: 12px 18px;
+}
+.skip:focus {
+  transform: translateY(12px);
+}
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.4vw, 36px);
+  min-height: 76px;
+  padding: 10px var(--pad);
+  color: var(--nav);
+  pointer-events: none;
+  transition: color 0.25s;
+}
+.nav > * {
+  pointer-events: auto;
+}
+.in-flow .nav {
+  transition:
+    color 0.25s,
+    background-color 0.25s;
+}
+.in-flow .nav,
+html:not(.motion) .nav {
+  background: var(--nav-bg);
+}
+.nav nav {
+  display: flex;
+  gap: inherit;
+  margin-left: auto;
+}
+.nav nav a {
+  font-size: 17px;
+  font-weight: 600;
+  text-decoration: none;
+  padding: 14px 0;
+  white-space: nowrap;
+  min-width: 44px;
+  text-align: center;
+}
+.nav nav a:hover,
+.whatsapp a,
+footer a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.brand {
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 22px;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  padding: 10px 0;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  min-height: 60px;
+  padding: 0 30px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    transform 0.35s var(--out),
+    background-color 0.25s,
+    color 0.25s;
+  touch-action: manipulation;
+}
+.cta:hover {
+  transform: scale(1.04);
+}
+.cta:active {
+  transform: scale(0.97);
+}
+.cta:focus-visible {
+  outline-color: var(--nav);
+}
+.nav .cta,
+.dock .cta {
+  background: var(--nav);
+  color: var(--nav-bg);
+}
+.cta-nav {
+  min-height: 46px;
+  padding: 0 22px;
+  font-size: 1rem;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s,
+    transform 0.35s var(--out);
+}
+.dock-on .cta-nav,
+.cta-nav:focus-visible {
+  visibility: visible;
+  opacity: 1;
+}
+.dock {
+  display: none;
+}
+.toast {
+  position: fixed;
+  z-index: 6;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 20px);
+  color: var(--nav-bg);
+  padding: 14px 22px;
+  font-size: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  opacity: 0;
+  pointer-events: none;
+  transition: 0.35s var(--out);
+}
+/* Painted only while shown: iOS Safari tints its toolbar with any fixed element near the bottom edge. */
+.toast.on {
+  background: var(--nav);
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Scenes */
+.scene {
+  position: relative;
+  padding: 100px var(--pad) 40px;
+}
+.slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.review,
+.demo,
+.roster,
+.closing {
+  background: #000;
+  color: #fff;
+}
+
+/* The list of agents: three groups, one line for each agent. */
+.roster-kicker {
+  color: #9a9a9a;
+  font-size: 1rem;
+}
+.roster h2 {
+  margin-top: 6px;
+  font-size: min(11vw, 9svh, 5.5rem);
+}
+.roster-groups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px clamp(24px, 4vw, 64px);
+  margin-top: clamp(16px, 3.5svh, 40px);
+}
+.roster-groups h3 {
+  padding-bottom: 10px;
+  font-size: 1.375rem;
+  border-bottom: 1px solid #2b2b2b;
+}
+.roster-groups li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 2px 14px;
+  align-items: center;
+  padding: clamp(6px, 1.1svh, 10px) 0;
+  border-bottom: 1px solid #191919;
+}
+.roster-groups .slot {
+  grid-row: span 2;
+  width: 44px;
+  aspect-ratio: 1;
+}
+.roster-groups b {
+  align-self: end;
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+.roster-groups li p {
+  grid-column: 2;
+  align-self: start;
+  color: #a8a8a8;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+.roster-more {
+  margin-top: clamp(16px, 3svh, 32px);
+  font-size: 1.25rem;
+}
+html:not(.motion) .roster-big {
+  display: none;
+}
+.motion .roster-big {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-size: min(12.5vw, 19svh);
+}
+.motion .roster-big span {
+  margin-inline: auto;
+}
+/* Cut at its edges: on a small screen the list runs up under the menu as the page scrolls. */
+.motion .roster-list {
+  inset: 84px var(--pad) 3svh;
+  overflow: hidden;
+  opacity: 0;
+}
+.motion .roster-scroll {
+  will-change: transform;
+}
+.motion .roster-groups .slot,
+html:not(.motion) .roster-groups .slot {
+  width: 44px;
+}
+.closing .cta {
+  background: #fff;
+  color: #000;
+}
+.hero h1 {
+  font-size: min(9.8vw, 15.6svh);
+}
+.offer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.lead {
+  font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+  line-height: 1.36;
+  max-width: 26em;
+  text-wrap: pretty;
+}
+.terms {
+  font-size: 1rem;
+  color: #4a4a4a;
+}
+.terms span {
+  display: block;
+}
+.terms strong {
+  color: #000;
+}
+.family h2,
+.steps-intro h2 {
+  font-size: min(16vw, 30svh);
+}
+.job h3 {
+  font-size: min(20vw, 42svh);
+  width: fit-content;
+}
+.job p {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  max-width: 11.5em;
+  text-wrap: balance;
+}
+.review p {
+  font-size: min(11vw, 18.5svh);
+}
+.clock h2 {
+  font-size: min(8.6vw, 15svh);
+}
+/* old hour struck through, new one below: reads like a discounted price */
+html:not(.motion) .day h3 {
+  font-size: clamp(1.375rem, 2.4vw, 2.5rem);
+}
+html:not(.motion) .day ol {
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.6em;
+  margin-top: 10px;
+  font-size: clamp(1.0625rem, 1.5vw, 1.5rem);
+}
+html:not(.motion) .day li {
+  font-size: 1em;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+html:not(.motion) .day li:not(.last) b {
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 1em;
+  letter-spacing: inherit;
+  line-height: inherit;
+}
+html:not(.motion) .day .last {
+  flex: 1 0 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 0.16em;
+  font-size: min(21vw, 46svh);
+  margin-top: 0.06em;
+}
+html:not(.motion) .last b {
+  position: relative;
+  font-size: 1em;
+  line-height: 0.86;
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.035em;
+}
+html:not(.motion) .last span {
+  font-size: clamp(1.375rem, 3.2vw, 3.5rem);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  padding-bottom: 0.5em;
+  max-width: 8em;
+}
+html:not(.motion) .before .last b {
+  color: #8a8a8a;
+}
+html:not(.motion) .before .last b::after {
+  content: '';
+  position: absolute;
+  inset: 47% -0.07em auto;
+  height: 0.085em;
+  background: #000;
+  transform: rotate(-5deg);
+}
+html:not(.motion) .day + .day {
+  margin-top: 7svh;
+}
+.note {
+  font-size: 1rem;
+  color: #4a4a4a;
+}
+.number {
+  font-size: min(44vw, 86svh);
+  line-height: 0.8;
+  display: block;
+  width: fit-content;
+}
+.step h3 {
+  font-size: clamp(2.6rem, 6vw, 6.4rem);
+}
+.step p {
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  line-height: 1.2;
+  margin-top: 18px;
+  max-width: 17em;
+  text-wrap: balance;
+}
+.price h2 {
+  font-size: min(7.4vw, 13svh);
+}
+.price p {
+  font-size: clamp(1.25rem, 1.9vw, 1.9rem);
+  line-height: 1.2;
+  font-weight: 500;
+}
+.price b {
+  display: block;
+  width: fit-content;
+  white-space: nowrap;
+  font-size: min(18.2vw, 46svh);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: 18px;
+}
+.closing h2 {
+  font-size: min(12vw, 18.5svh);
+}
+.whatsapp {
+  font-size: 1.125rem;
+}
+.whatsapp a,
+footer a {
+  display: inline-block;
+  padding: 13px 0;
+  font-weight: 600;
+}
+
+/* Plain flowing page: no motion, no 3D or no JavaScript */
+html:not(.motion) .scene {
+  padding-block: 90px;
+}
+html:not(.motion) :is(.cluster, .row, .crew) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 36px;
+}
+html:not(.motion) .slot {
+  width: min(26vw, 190px);
+  aspect-ratio: 1;
+}
+html:not(.motion) .slot.big {
+  width: min(70vw, 380px);
+  margin-top: 24px;
+}
+html:not(.motion) :is(.offer, .job p, .days, .price p) {
+  margin-top: 28px;
+}
+
+/* Motion: everything happens on a pinned stage, and scrolling is time */
+.motion .act {
+  height: calc(var(--screens, 20) * 100svh);
+}
+.motion #act-2 {
+  --screens: 2.1;
+}
+.motion .pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  background: #fff;
+}
+.motion .scene {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  background: none;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.motion .scene.live {
+  pointer-events: auto;
+}
+.motion:not(.ready) .hero {
+  opacity: 1;
+}
+.motion .scene > * {
+  position: absolute;
+}
+.motion .act .slot img {
+  display: none;
+}
+/* under the 3D the HTML letters are invisible: if selected, they would show up in 2D */
+.webgl .type-3d {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* veil for menu trips: over the page and under the header */
+.veil {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.45s var(--out);
+}
+.veil.closed {
+  opacity: 1;
+  transition: opacity 0.28s ease-in;
+}
+/* While the agents fly into the window they pass in front of it. */
+.stage-front #stage {
+  z-index: 3;
+}
+#stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+.demo .note {
+  color: #9a9a9a;
+}
+html:not(.motion) .demo .chat-stage {
+  max-width: 980px;
+}
+html:not(.motion) .demo .cast {
+  display: none;
+}
+/* The agent on duty looks over the top of the window: the window starts low enough for it to stay clear of the menu. */
+.motion .demo {
+  --peek: min(15vw, 20svh);
+  --window-top: max(20svh, calc(84px + var(--peek) * 0.62));
+}
+.motion .demo .chat-stage {
+  inset: var(--window-top) 6vw 10svh 44vw;
+}
+.motion .demo .cast {
+  inset: 0;
+  pointer-events: none;
+}
+.motion .demo .slot {
+  position: absolute;
+  right: 10vw;
+  top: calc(var(--window-top) - var(--peek) * 0.62);
+  width: var(--peek);
+}
+.motion .demo .note {
+  bottom: 3svh;
+}
+html:not(.motion) #stage {
+  display: none;
+}
+.motion .act .slot {
+  aspect-ratio: 1;
+}
+.motion .hero h1 {
+  left: var(--pad);
+  top: 13svh;
+}
+.motion .hero .offer {
+  left: var(--pad);
+  bottom: 5svh;
+  width: min(52vw, 640px);
+}
+.motion .hero .offer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px 24px;
+  align-items: center;
+}
+.motion .hero .lead {
+  grid-column: 1/-1;
+}
+.motion .cluster .slot {
+  position: absolute;
+}
+.motion .cluster {
+  inset: 0;
+}
+/* agents never get between the finger and the button */
+:is(.cluster, .crew, .row, .slot) {
+  pointer-events: none;
+}
+.motion .cluster .bill {
+  width: min(27vw, 48svh);
+  left: 62vw;
+  top: 34svh;
+}
+.motion .cluster .summary {
+  width: min(15vw, 27svh);
+  left: 82vw;
+  top: 12svh;
+}
+.motion .cluster .terminal {
+  width: min(17vw, 30svh);
+  left: 80vw;
+  top: 66svh;
+}
+.motion .cluster .invoice {
+  width: min(14vw, 25svh);
+  left: 53vw;
+  top: 70svh;
+}
+.motion .cluster .accountant {
+  width: min(13vw, 23svh);
+  left: 60vw;
+  top: 9svh;
+}
+.motion :is(.family, .steps-intro) h2 {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.motion :is(.family, .steps-intro) h2 span {
+  margin-inline: auto;
+}
+.motion .job h3 {
+  left: 50%;
+  top: 12svh;
+  translate: -50% 0;
+}
+.motion .job .big {
+  width: min(48vw, 56svh);
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+}
+.motion .job p {
+  left: var(--pad);
+  bottom: 9svh;
+}
+.motion .job:nth-of-type(even) p {
+  left: auto;
+  right: var(--pad);
+  text-align: right;
+}
+.motion .job p {
+  max-width: min(11.5em, 27vw);
+}
+.motion .review p {
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.motion .review p span {
+  margin-inline: auto;
+}
+.motion .row {
+  inset: auto 0 0;
+}
+/* a clock in the middle of the screen: all hours share one place and only one shows at a time */
+.motion .clock h2 {
+  left: 0;
+  right: 0;
+  top: 12.5svh;
+  display: flex;
+  justify-content: center;
+  gap: 0.22em;
+  font-size: min(5.6vw, 10svh);
+}
+.motion .days {
+  --hour-size: min(27vw, 47svh);
+  --hour-top: 35svh;
+}
+.motion .days,
+.motion .day {
+  inset: 0;
+}
+.motion .day {
+  position: absolute;
+}
+.motion .day h3 {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 28svh;
+  text-align: center;
+  font-size: min(2.4vw, 4.4svh);
+}
+.motion .day li {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+.motion .day b {
+  position: absolute;
+  left: 50%;
+  top: var(--hour-top);
+  translate: -50% 0;
+  font-size: var(--hour-size);
+  line-height: 0.86;
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+.motion .day li span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--hour-top) + var(--hour-size) * 0.86 + 4.6svh);
+  text-align: center;
+  font-size: min(3.4vw, 6.2svh);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.motion .note {
+  left: 0;
+  right: 0;
+  bottom: 4svh;
+  text-align: center;
+}
+.motion .number {
+  left: 7vw;
+  top: 50%;
+  translate: 0 -50%;
+}
+.motion .explanation {
+  left: 41vw;
+  top: 22svh;
+  right: var(--pad);
+}
+.motion .crew {
+  left: 40vw;
+  right: var(--pad);
+  bottom: 6svh;
+  display: flex;
+  gap: 1vw;
+}
+.motion .crew .slot {
+  width: min(18vw, 36svh);
+}
+.motion .step .crew .slot:only-child {
+  width: min(30vw, 50svh);
+}
+.motion .clock .crew {
+  left: 7vw;
+  right: 7vw;
+  bottom: 6svh;
+  justify-content: space-between;
+}
+.motion .clock .crew .slot:nth-child(n) {
+  width: min(14.5vw, 27svh);
+}
+.motion .price h2 {
+  left: var(--pad);
+  top: 17svh;
+}
+.motion .price p {
+  top: 41svh;
+  max-width: 46vw;
+}
+.motion .now {
+  left: var(--pad);
+}
+.motion .later {
+  left: 52vw;
+}
+.motion .price p {
+  text-wrap: balance;
+}
+.motion .closing h2 {
+  left: var(--pad);
+  top: 13svh;
+}
+.motion .closing .offer {
+  right: var(--pad);
+  left: max(58vw, min(12vw, 18.5svh) * 4.6);
+  top: 22svh;
+}
+.motion .closing .row {
+  inset: auto var(--pad) calc(var(--footer, 0px) + 1svh);
+  display: flex;
+  justify-content: space-between;
+}
+.motion .closing .row .slot {
+  width: min(16vw, (100svh - var(--footer, 0px)) * 0.24);
+}
+/* the footer rises over the end of the last scene, which already keeps room for it, so the headline never slides under the header */
+.motion footer {
+  margin-top: calc(-1 * var(--footer, 0px));
+}
+
+/* Sections that really scroll */
+.flow {
+  position: relative;
+  z-index: 3;
+  background: #fff;
+  overflow-x: clip;
+}
+.offer-details,
+.about,
+.faq {
+  padding: 14svh var(--pad) 0;
+}
+.deal {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px 6vw;
+  align-items: end;
+}
+.included h3 {
+  font-size: 1.375rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+  font-stretch: 90%;
+}
+.included li {
+  font-size: clamp(1.9rem, 5vw, 5rem);
+  font-weight: 800;
+  font-stretch: 74%;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  padding: 6px 0;
+}
+.deal-cta p {
+  max-width: 17em;
+  margin-bottom: 20px;
+}
+.extra {
+  margin-top: 6svh;
+  font-size: clamp(1.1875rem, 1.5vw, 1.4375rem);
+  display: grid;
+  gap: 12px;
+}
+.extra p {
+  max-width: 62ch;
+}
+.about {
+  display: grid;
+  grid-template-columns: 4fr 6fr;
+  gap: 6vw;
+  align-items: end;
+  padding-top: 40svh;
+}
+.photo {
+  position: relative;
+  aspect-ratio: 4/5;
+  max-height: 78svh;
+  background: #ececec;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.photo .portrait {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1);
+}
+.photo .slot {
+  position: absolute;
+  width: 44% !important;
+  aspect-ratio: 1;
+  right: 6%;
+  bottom: calc(100% - 6%);
+}
+.about h2,
+.faq h2 {
+  font-size: clamp(2.875rem, 8vw, 8.5rem);
+}
+.about p {
+  font-size: clamp(1.3125rem, 2vw, 1.9375rem);
+  line-height: 1.34;
+  max-width: 24em;
+  margin-top: 28px;
+  text-wrap: pretty;
+}
+.faq {
+  position: relative;
+  padding-bottom: 16svh;
+}
+.faq .slot {
+  position: absolute;
+  top: 8svh;
+  width: min(22vw, 200px);
+  aspect-ratio: 1;
+  right: var(--pad);
+}
+.faq h2 {
+  margin-bottom: 8svh;
+}
+.faq dl div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6vw;
+  padding: 30px 0;
+  border-top: 2px solid #000;
+}
+.faq dt {
+  font-size: clamp(1.5rem, 2.9vw, 2.9rem);
+  font-weight: 800;
+  font-stretch: 78%;
+  letter-spacing: -0.025em;
+  line-height: 1;
+}
+.faq dd {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.45vw, 1.3125rem);
+  max-width: 34em;
+  text-wrap: pretty;
+}
+footer {
+  position: relative;
+  z-index: 3;
+  background: #000;
+  color: #bdbdbd;
+  padding: 28px var(--pad) 36px;
+  font-size: 0.9375rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px 40px;
+}
+@supports (animation-timeline: view()) {
+  .motion {
+    & .included li,
+    & .faq dl div,
+    & .about h2 {
+      animation: tilt-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 130%;
+      transform-origin: 50% 100%;
+    }
+    & .flow .slot {
+      animation: roll-in linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 60%;
+    }
+  }
+}
+@keyframes tilt-in {
+  from {
+    transform: perspective(900px) rotateX(-75deg) translateY(50px);
+  }
+  to {
+    transform: none;
+  }
+}
+@keyframes roll-in {
+  from {
+    transform: translateX(60vw) rotate(540deg);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .nav {
+    min-height: 60px;
+    padding: 4px var(--pad);
+    gap: 14px;
+  }
+  .brand {
+    font-size: 20px;
+  }
+  .nav nav a {
+    font-size: 14px;
+  }
+  .cta-nav {
+    display: none;
+  }
+  .dock {
+    display: block;
+    position: fixed;
+    z-index: 5;
+    inset: auto 0 0;
+    padding: 10px var(--pad) calc(12px + env(safe-area-inset-bottom));
+    transform: translateY(120%);
+    visibility: hidden;
+    /* Always the colour of the scene: iOS Safari tints its toolbar with whatever is fixed at the bottom edge,
+       and a black button on a see-through bar turned the toolbar black. */
+    background: var(--nav-bg);
+    transition:
+      transform 0.45s var(--out),
+      visibility 0.45s,
+      background-color 0.25s;
+  }
+  .dock .cta {
+    width: 100%;
+    min-height: 54px;
+  }
+  .dock-on .dock {
+    transform: none;
+    visibility: visible;
+  }
+  .toast {
+    bottom: 92px;
+  }
+  .hero h1 {
+    font-size: min(17.5vw, 9.8svh);
+  }
+  .motion .hero h1 {
+    top: 66px;
+  }
+  .motion .hero .offer {
+    display: flex;
+    width: auto;
+    left: var(--pad);
+    right: var(--pad);
+    top: calc(66px + min(17.5vw, 9.8svh) * 3.52 + 14px);
+    bottom: auto;
+    align-items: stretch;
+    gap: 12px;
+  }
+  .lead {
+    font-size: 1.0625rem;
+    line-height: 1.32;
+  }
+  .terms {
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+  .motion .cluster .bill {
+    width: min(46vw, 24svh);
+    left: 28vw;
+    top: auto;
+    bottom: 1svh;
+  }
+  .motion .cluster .summary {
+    width: min(28vw, 15svh);
+    left: 70vw;
+    top: auto;
+    bottom: 11svh;
+  }
+  .motion .cluster .terminal {
+    width: min(30vw, 15svh);
+    left: 69vw;
+    top: auto;
+    bottom: -1svh;
+  }
+  .motion .cluster .invoice {
+    width: min(28vw, 14svh);
+    left: 2vw;
+    top: auto;
+    bottom: 12svh;
+  }
+  .motion .cluster .accountant {
+    width: min(26vw, 13svh);
+    left: 3vw;
+    top: auto;
+    bottom: 0;
+  }
+  .family h2,
+  .steps-intro h2 {
+    font-size: min(20.5vw, 18svh);
+  }
+  .job h3 {
+    font-size: min(20.5vw, 22svh);
+  }
+  .motion .job h3 {
+    top: 13svh;
+  }
+  .motion .job p,
+  .motion .job:nth-of-type(even) p {
+    left: var(--pad);
+    right: var(--pad);
+    top: calc(13svh + min(20.5vw, 22svh) + 14px);
+    bottom: auto;
+    max-width: none;
+    text-align: center;
+    font-size: 1.5rem;
+    margin-inline: auto;
+  }
+  .motion .job .big {
+    width: min(96vw, 50svh);
+    bottom: 11svh;
+  }
+  .review p {
+    font-size: min(16.4vw, 14svh);
+  }
+  .motion .clock h2 {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    font-size: min(12vw, 7svh);
+  }
+  .motion .day h3 {
+    top: 31svh;
+    font-size: min(6vw, 3.6svh);
+  }
+  .motion .days {
+    --hour-size: min(37vw, 26svh);
+    --hour-top: 37svh;
+  }
+  .motion .day li span {
+    font-size: min(6.4vw, 3.8svh);
+  }
+  html:not(.motion) .day .last {
+    font-size: 37vw;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+  }
+  html:not(.motion) .last span {
+    font-size: 1.625rem;
+    max-width: none;
+    padding: 0.5em 0 0;
+  }
+  .motion .demo .chat-stage {
+    inset: 46svh var(--pad) calc(146px + env(safe-area-inset-bottom));
+  }
+  .motion .demo .note {
+    bottom: calc(92px + env(safe-area-inset-bottom));
+  }
+  .roster-groups {
+    grid-template-columns: 1fr;
+  }
+  .roster-groups li {
+    grid-template-columns: 36px minmax(0, 1fr);
+    padding: 8px 0;
+  }
+  .motion .roster-groups .slot,
+  html:not(.motion) .roster-groups .slot {
+    width: 36px;
+  }
+  .motion .roster-list {
+    inset: 64px var(--pad) calc(92px + env(safe-area-inset-bottom));
+  }
+  /* Room for the agent that looks over the window. */
+  .motion .demo .shift header p {
+    padding-right: 26vw;
+  }
+  .motion .demo .ticks {
+    right: 30vw;
+  }
+  .motion .demo .slot {
+    right: calc(var(--pad) + 3vw);
+    top: calc(46svh - 22vw * 0.62);
+    width: 22vw;
+  }
+  .motion .note {
+    bottom: calc(88px + env(safe-area-inset-bottom));
+    font-size: 0.875rem;
+  }
+  .number {
+    font-size: min(74vw, 40svh);
+  }
+  .motion .number {
+    left: var(--pad);
+    top: 27svh;
+  }
+  .motion .explanation {
+    left: var(--pad);
+    top: 50svh;
+  }
+  .step h3 {
+    font-size: 3rem;
+  }
+  .motion .crew {
+    left: var(--pad);
+    bottom: 11svh;
+    justify-content: center;
+  }
+  .motion .crew .slot {
+    width: min(29vw, 21svh);
+  }
+  .motion .step .crew .slot:only-child {
+    width: min(44vw, 21svh);
+  }
+  .motion .clock .crew {
+    left: 14vw;
+    right: 14vw;
+    bottom: calc(114px + 1svh);
+  }
+  .motion .clock .crew .slot:nth-child(n) {
+    width: min(27vw, 13svh);
+  }
+  .price b {
+    font-size: min(37vw, 19svh);
+  }
+  .price h2 {
+    font-size: 11.6vw;
+  }
+  .price b {
+    margin-bottom: 8px;
+  }
+  .motion .price h2 {
+    top: 11svh;
+  }
+  .motion .price p {
+    max-width: none;
+    left: var(--pad);
+    right: var(--pad);
+  }
+  .motion .price .now {
+    top: 22svh;
+  }
+  .motion .price .later {
+    top: 53svh;
+    left: var(--pad);
+  }
+  .closing h2 {
+    font-size: min(18vw, 11svh);
+  }
+  .motion .closing h2 {
+    top: 11svh;
+  }
+  .motion .closing .offer {
+    left: var(--pad);
+    top: calc(11svh + min(18vw, 11svh) * 2.64 + 18px);
+    align-items: stretch;
+    gap: 14px;
+  }
+  .motion .closing .row {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 4vw;
+  }
+  .motion .closing .row .slot {
+    width: min(24vw, 11svh);
+  }
+  .deal {
+    grid-template-columns: 1fr;
+  }
+  .deal-cta .cta {
+    width: 100%;
+  }
+  .about {
+    grid-template-columns: 1fr;
+    gap: 34px;
+    padding-top: 30svh;
+  }
+  .photo {
+    max-height: none;
+  }
+  .faq dl div {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 0;
+  }
+  footer {
+    font-size: 0.875rem;
+    padding-bottom: 40px;
+  }
+}
+/* short phone (browser bar open): agents in a row, without covering the price */
+@media (max-width: 760px) and (max-height: 780px) {
+  .motion .cluster .slot:nth-child(n) {
+    top: auto;
+    bottom: 2svh;
+    width: min(17vw, 10svh);
+  }
+  .closing h2 {
+    font-size: min(16vw, 11svh);
+  }
+  .motion .closing h2 {
+    top: 10svh;
+  }
+  .motion .closing .offer {
+    top: calc(10svh + min(16vw, 11svh) * 2.64 + 12px);
+    gap: 10px;
+  }
+  .motion .closing .row {
+    flex-wrap: nowrap;
+  }
+  .motion .closing .row .slot {
+    width: min(15vw, 7.5svh);
+  }
+  .motion .cluster .accountant:nth-child(n) {
+    left: 3vw;
+  }
+  .motion .cluster .invoice:nth-child(n) {
+    left: 21vw;
+  }
+  .motion .cluster .bill:nth-child(n) {
+    left: 39vw;
+    width: min(22vw, 13svh);
+  }
+  .motion .cluster .terminal:nth-child(n) {
+    left: 62vw;
+  }
+  .motion .cluster .summary:nth-child(n) {
+    left: 80vw;
+  }
+}
+@media (max-width: 760px) and (max-height: 600px) {
+  .closing h2 {
+    font-size: 15vw;
+  }
+  .motion .closing .offer {
+    top: calc(11svh + 15vw * 2.64 + 10px);
+    gap: 8px;
+  }
+  .motion .closing .row {
+    display: none;
+  }
+  .lead {
+    font-size: 1rem;
+  }
+  .terms {
+    font-size: 0.875rem;
+  }
+  .motion .hero .offer {
+    gap: 8px;
+  }
+  .motion .cluster .slot:nth-child(n) {
+    bottom: 0;
+    width: min(12vw, 7svh);
+  }
+}
+/* portrait tablet */
+@media (min-width: 761px) and (max-aspect-ratio: 1/1) {
+  .hero h1 {
+    font-size: 13vw;
+  }
+  .motion .hero .offer {
+    width: 74vw;
+    bottom: auto;
+    top: calc(13svh + 13vw * 3.52 + 28px);
+  }
+  .motion .cluster .bill {
+    width: min(42vw, 24svh);
+    left: 32vw;
+    top: auto;
+    bottom: 3svh;
+  }
+  .motion .cluster .summary {
+    width: min(24vw, 14svh);
+    left: 72vw;
+    top: auto;
+    bottom: 16svh;
+  }
+  .motion .cluster .terminal {
+    width: min(26vw, 14svh);
+    left: 71vw;
+    top: auto;
+    bottom: 2svh;
+  }
+  .motion .cluster .invoice {
+    width: min(24vw, 13svh);
+    left: 5vw;
+    top: auto;
+    bottom: 16svh;
+  }
+  .motion .cluster .accountant {
+    width: min(22vw, 12svh);
+    left: 6vw;
+    top: auto;
+    bottom: 2svh;
+  }
+}
+@media (max-width: 374px) {
+  .nav {
+    gap: 11px;
+  }
+  .nav nav a {
+    font-size: 13.5px;
+  }
+}
+@media (max-width: 349px) {
+  .nav nav a:first-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+.motion .later {
+  --shown: 1;
+}
+.motion.webgl .later {
+  opacity: var(--shown);
+}

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>%NAME% | Agentes de IA para o escritório do seu negócio</title>
+<meta name="description" content="Montamos agentes de IA que fazem as tarefas do dia a dia do seu negócio, do post à nota fiscal. Você não precisa entender de tecnologia. Comece com R$ 390.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="%ROBOTS%">
+<link rel="canonical" href="%DOMAIN%/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="%NAME%">
+<meta property="og:title" content="%NAME% | Agentes de IA para o escritório do seu negócio">
+<meta property="og:description" content="Montamos agentes de IA que fazem as tarefas do dia a dia do seu negócio, do post à nota fiscal. Você não precisa entender de tecnologia. Comece com R$ 390.">
+<meta property="og:url" content="%DOMAIN%/">
+<meta property="og:image" content="%DOMAIN%/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="%NAME%: agentes de IA para o escritório do seu negócio">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/src/shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/src/journey/style.css">
+<script>
+// Motion only for those who want it and whose device can take it. Otherwise the page is plain flowing text
+// with the same agents. Same check as src/shared/motion.js, inline so that it runs before the first paint.
+(function(c){if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(c.saveData||/2g|3g/.test(c.effectiveType||''))&&!(navigator.deviceMemory<2))document.documentElement.classList.add('motion')})(navigator.connection||{})
+</script>
+</head>
+<body>
+<!--
+Scrolling does not go down, it goes in. The camera passes through the eye of each agent and the
+next scene is inside. Letters are solids: black front, side in the colour of the agent.
+Public anchors (#topo, #como-funciona, #preco, #duvidas) stay in Portuguese because visitors see them in the URL.
+-->
+<a class="skip" href="#content">Pular para o conteúdo</a>
+<header class="nav">
+  <a class="brand" href="#topo">%NAME%</a>
+  <nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#preco">Preço</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="cta cta-nav" href="/agendar" data-action="schedule" data-place="menu">Marcar conversa grátis</a>
+</header>
+<main id="content">
+  <div class="act" id="act-1"><div class="pin">
+    <section class="scene hero" data-scene="hero" id="topo">
+      <h1 class="type-3d"><span data-color="summary">O time </span><span data-color="invoice">que faltava </span><span data-color="bill">no seu </span><span data-color="terminal">negócio.</span></h1>
+      <div class="offer">
+      <p class="lead">Montamos agentes de IA que fazem as tarefas do dia a dia do seu negócio, do post à nota fiscal. Você não precisa entender de tecnologia.</p>
+      <a class="cta" href="/agendar" data-action="schedule" data-place="hero">Marcar conversa grátis</a>
+      <p class="terms"><span>30 minutos, sem compromisso.</span> <span><strong>Comece com R$ 390.</strong> Os outros R$ 390, só se sentir resultado.</span></p>
+    </div>
+      <div class="cluster" aria-hidden="true"><div class="slot invoice" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot bill" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot terminal" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot summary" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot accountant" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+    <section class="scene family" data-scene="family"><h2 class="type-3d"><span data-color="accountant">Um agente </span><span data-color="bill">para cada </span><span data-color="invoice">tarefa.</span></h2></section>
+    <section class="scene job" data-scene="bill">
+      <h3 class="type-3d">Assistente</h3>
+      <p>Lê os e-mails, organiza a agenda e lembra do que você tem para fazer.</p>
+      <div class="slot big" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div>
+    </section>
+    <section class="scene job" data-scene="invoice">
+      <h3 class="type-3d">Radar</h3>
+      <p>Toda manhã, conta o que os concorrentes mudaram.</p>
+      <div class="slot big" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div>
+    </section>
+    <section class="scene job" data-scene="terminal">
+      <h3 class="type-3d">Notas</h3>
+      <p>Emite a nota, envia ao cliente e guarda.</p>
+      <div class="slot big" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div>
+    </section>
+    <section class="scene job" data-scene="summary">
+      <h3 class="type-3d">Compras</h3>
+      <p>Cota com vários fornecedores e mostra o mais barato.</p>
+      <div class="slot big" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div>
+    </section>
+    <section class="scene job" data-scene="accountant">
+      <h3 class="type-3d">Marketing</h3>
+      <p>Cria os posts, publica quando você aprova e mostra o que deu resultado.</p>
+      <div class="slot big" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div>
+    </section>
+    <section class="scene review" data-scene="review"><p class="type-3d"><span data-color="invoice">Eles preparam. </span><span data-color="summary">Você confere </span><span data-color="terminal">e aprova.</span></p><div class="row" aria-hidden="true"><div class="slot invoice" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot bill" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot terminal" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot summary" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot accountant" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div></div></section>
+    <section class="scene demo" data-scene="demo" aria-label="Um dia de trabalho dos agentes">
+      <div class="chat-stage"><div class="chat"><div class="chat-side" aria-hidden="true"><img data-tab="invoice" src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"><img data-tab="bill" src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"><img data-tab="terminal" src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"><img data-tab="summary" src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"><img data-tab="accountant" src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"><span class="chat-you">VC</span></div><div class="chat-main"><div class="chat-top" aria-hidden="true"><span class="chat-who"></span><span class="chat-share">Compartilhar</span></div><div class="chat-log"><section class="shift" data-shift="bill" style="--side:#ff9900"><header><b>08h</b><h3>Assistente</h3><p>Lê os e-mails, organiza a agenda e lembra do que você tem para fazer.</p></header><ol class="chat-feed"><li class="msg">Bom dia. Hoje você tem 3 compromissos e 14 e-mails novos. Só 2 precisam de você.</li><li class="msg me">responde a Marta e marca para quinta</li><li class="msg">Respondido. Reunião com a Marta na quinta, às 15h.</li></ol></section><section class="shift" data-shift="invoice" style="--side:#ff309b"><header><b>10h</b><h3>Radar</h3><p>Toda manhã, conta o que os concorrentes mudaram.</p></header><ol class="chat-feed"><li class="msg">Bom dia. O Estúdio Lima baixou o pacote mensal para R$ 149. O seu está R$ 169.</li><li class="file"><svg viewBox="0 0 36 40" aria-hidden="true"><rect width="36" height="40" rx="6" fill="#3a3a3a"/><path d="M0 28h36v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ff3b47"/><path d="M6 7h24v3H6zm0 7h9v3H6zm0 6h9v3H6zm12-6h12v9H18z" fill="#8e8e8e"/></svg><div><b>concorrentes_hoje.pdf</b><small>48 kB</small></div></li><li class="msg me">mais alguma coisa?</li><li class="msg">Sim: eles passaram a abrir aos domingos.</li></ol></section><section class="shift" data-shift="terminal" style="--side:#00cb74"><header><b>14h</b><h3>Notas</h3><p>Emite a nota, envia ao cliente e guarda.</p></header><ol class="chat-feed"><li class="shot"><svg viewBox="0 0 110 150" role="img" aria-label="Captura da tela de revisão da nota"><rect width="110" height="150" fill="#fff"/><path d="M8 8h94v3H8z" fill="#9db8e8"/><path d="M8 18h94v26H8zm0 34h94v34H8z" fill="#ececec"/><path d="M14 24h40v3H14zm0 8h60v3H14zm0 26h50v3H14zm0 8h70v3H14zm0 8h44v3H14z" fill="#b9b9b9"/><path d="M8 94h94v40H8z" fill="#d5ecd6"/><path d="M14 102h48v3H14zm0 8h66v3H14zm0 8h40v3H14z" fill="#8fbf93"/><path d="M8 139h18v5H8zm76 0h18v5H84z" fill="#3b4a8c"/></svg></li><li class="msg ask"><em>Emito a nota de R$ 400 da Padaria Aurora?</em><span><i>A</i>Pode emitir</span></li><li class="file"><svg viewBox="0 0 36 40" aria-hidden="true"><rect width="36" height="40" rx="6" fill="#3a3a3a"/><path d="M0 28h36v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ff3b47"/><path d="M6 7h24v3H6zm0 7h9v3H6zm0 6h9v3H6zm12-6h12v9H18z" fill="#8e8e8e"/></svg><div><b>2026-11_NFSE_0006_AURORA.pdf</b><small>86 kB</small></div></li></ol></section><section class="shift" data-shift="summary" style="--side:#1185ff"><header><b>17h</b><h3>Compras</h3><p>Cota com vários fornecedores e mostra o mais barato.</p></header><ol class="chat-feed"><li class="msg me">preciso de 200 embalagens</li><li class="file"><svg viewBox="0 0 36 40" aria-hidden="true"><rect width="36" height="40" rx="6" fill="#3a3a3a"/><path d="M0 28h36v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ff3b47"/><path d="M6 7h24v3H6zm0 7h9v3H6zm0 6h9v3H6zm12-6h12v9H18z" fill="#8e8e8e"/></svg><div><b>cotacao_embalagens.pdf</b><small>58 kB</small></div></li><li class="msg">Cotei em 3 fornecedores. O mais barato sai R$ 86 a menos que o último pedido.</li></ol></section><section class="shift" data-shift="accountant" style="--side:#9159ff"><header><b>18h30</b><h3>Marketing</h3><p>Cria os posts, publica quando você aprova e mostra o que deu resultado.</p></header><ol class="chat-feed"><li class="msg">O post de amanhã está pronto:</li><li class="file"><svg viewBox="0 0 36 40" aria-hidden="true"><rect width="36" height="40" rx="6" fill="#3a3a3a"/><path d="M0 28h36v6a6 6 0 0 1-6 6H6a6 6 0 0 1-6-6z" fill="#ff3b47"/><path d="M6 7h24v3H6zm0 7h9v3H6zm0 6h9v3H6zm12-6h12v9H18z" fill="#8e8e8e"/></svg><div><b>post_de_amanha.png</b><small>212 kB</small></div></li><li class="msg ask"><em>Publico amanhã às 9h?</em><span><i>A</i>Pode publicar</span></li></ol></section></div><div class="chat-input" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="none" stroke="#3a3a3a" stroke-width="1.5"/><path d="M16 10v12M10 16h12" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round"/></svg><span></span><svg viewBox="0 0 32 32"><rect x="13" y="7" width="6" height="12" rx="3" fill="#9a9a9a"/><path d="M9.5 15.5a6.5 6.5 0 0 0 13 0M16 22v3" fill="none" stroke="#9a9a9a" stroke-width="1.8" stroke-linecap="round"/></svg><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1a73e8"/><path d="M10 14v4m3-7v10m3-12v14m3-11v8m3-6v4" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg></div><div class="ticks" aria-hidden="true"><i style="--side:#ff9900"></i><i style="--side:#ff309b"></i><i style="--side:#00cb74"></i><i style="--side:#1185ff"></i><i style="--side:#9159ff"></i></div></div></div></div>
+      <div class="cast" aria-hidden="true"><div class="slot" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+      <p class="note">Exemplo ilustrativo.</p>
+    </section>
+    <section class="scene roster" data-scene="roster" id="agentes">
+      <p class="type-3d roster-big" aria-hidden="true"><span data-color="summary">Tem agente para </span><span data-color="invoice">muito mais.</span></p>
+      <div class="roster-list"><div class="roster-scroll">
+        <p class="roster-kicker">Exemplos do que dá para montar.</p>
+        <h2>Tem agente para muito mais.</h2>
+        <div class="roster-groups">
+          <div><h3>Vende mais</h3><ul><li><div class="slot" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="64" height="64" loading="lazy"></div><b>Marketing</b><p>Cria os posts, publica quando você aprova e mostra o que deu resultado.</p></li><li><div class="slot" data-agent="winback"><img src="/src/shared/agents/icons/winback.svg" alt="" width="64" height="64" loading="lazy"></div><b>Clientes</b><p>Acha quem sumiu e deixa o convite pronto para voltar.</p></li><li><div class="slot" data-agent="reviews"><img src="/src/shared/agents/icons/reviews.svg" alt="" width="64" height="64" loading="lazy"></div><b>Avaliações</b><p>Acompanha o que falam de você no Google e deixa a resposta pronta.</p></li><li><div class="slot" data-agent="ads"><img src="/src/shared/agents/icons/ads.svg" alt="" width="64" height="64" loading="lazy"></div><b>Anúncios</b><p>Monta a campanha e mostra quanto cada real trouxe.</p></li><li><div class="slot" data-agent="contracts"><img src="/src/shared/agents/icons/contracts.svg" alt="" width="64" height="64" loading="lazy"></div><b>Licitações</b><p>Acha os editais da prefeitura para o que você vende.</p></li><li><div class="slot" data-agent="catalog"><img src="/src/shared/agents/icons/catalog.svg" alt="" width="64" height="64" loading="lazy"></div><b>Vitrine</b><p>Atualiza preço e estoque no site, no iFood e no Mercado Livre.</p></li><li><div class="slot" data-agent="site"><img src="/src/shared/agents/icons/site.svg" alt="" width="64" height="64" loading="lazy"></div><b>Site</b><p>Cria e atualiza o site do seu negócio.</p></li></ul></div>
+          <div><h3>Gasta menos</h3><ul><li><div class="slot" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="64" height="64" loading="lazy"></div><b>Compras</b><p>Cota com vários fornecedores e mostra o mais barato.</p></li><li><div class="slot" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="64" height="64" loading="lazy"></div><b>Notas</b><p>Emite a nota, envia ao cliente e guarda.</p></li><li><div class="slot" data-agent="books"><img src="/src/shared/agents/icons/books.svg" alt="" width="64" height="64" loading="lazy"></div><b>Financeiro</b><p>Avisa do que vence e de quem está devendo.</p></li><li><div class="slot" data-agent="collect"><img src="/src/shared/agents/icons/collect.svg" alt="" width="64" height="64" loading="lazy"></div><b>Cobrança</b><p>Deixa pronta a mensagem para cada cliente em atraso.</p></li><li><div class="slot" data-agent="cash"><img src="/src/shared/agents/icons/cash.svg" alt="" width="64" height="64" loading="lazy"></div><b>Taxas</b><p>Confere se a maquininha e o banco cobraram o combinado.</p></li><li><div class="slot" data-agent="purchasing"><img src="/src/shared/agents/icons/purchasing.svg" alt="" width="64" height="64" loading="lazy"></div><b>Contas fixas</b><p>Acha assinatura esquecida e plano mais barato de internet e telefone.</p></li></ul></div>
+          <div><h3>Sobra tempo</h3><ul><li><div class="slot" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="64" height="64" loading="lazy"></div><b>Assistente</b><p>Lê os e-mails, organiza a agenda e lembra do que você tem para fazer.</p></li><li><div class="slot" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="64" height="64" loading="lazy"></div><b>Radar</b><p>Toda manhã, conta o que os concorrentes mudaram.</p></li><li><div class="slot" data-agent="team"><img src="/src/shared/agents/icons/team.svg" alt="" width="64" height="64" loading="lazy"></div><b>Contratação</b><p>Lê os currículos e separa os cinco melhores.</p></li><li><div class="slot" data-agent="calendar"><img src="/src/shared/agents/icons/calendar.svg" alt="" width="64" height="64" loading="lazy"></div><b>Certidões</b><p>Avisa do alvará que vence e emite as certidões nos sites do governo.</p></li><li><div class="slot" data-agent="research"><img src="/src/shared/agents/icons/research.svg" alt="" width="64" height="64" loading="lazy"></div><b>Viagens</b><p>Compara passagem e hotel e deixa a reserva pronta.</p></li><li><div class="slot" data-agent="files"><img src="/src/shared/agents/icons/files.svg" alt="" width="64" height="64" loading="lazy"></div><b>Documentos</b><p>Acha qualquer arquivo quando você pede.</p></li><li><div class="slot" data-agent="email"><img src="/src/shared/agents/icons/email.svg" alt="" width="64" height="64" loading="lazy"></div><b>Resumo</b><p>Toda segunda, conta como foi a semana.</p></li></ul></div>
+        </div>
+        <p class="roster-more">Não achou a sua tarefa? Conte na conversa.</p>
+      </div></div>
+    </section>
+    <section class="scene clock" data-scene="clock">
+      <h2><span class="type-3d" data-color="accountant">A loja fecha.</span> <span class="type-3d" data-color="accountant">O seu dia também.</span></h2>
+      <div class="days">
+        <div class="day before"><h3>Hoje</h3><ol><li><b class="type-3d" data-color="gray">18h</b> <span>fecha a loja</span></li><li><b class="type-3d" data-color="gray">19h</b> <span>abre as notas</span></li><li class="last"><b class="type-3d" data-color="gray">21h</b> <span>ainda confere a maquininha</span></li></ol></div>
+        <div class="day"><h3>Com os agentes</h3><ol><li><b class="type-3d" data-color="summary">18h</b> <span>fecha a loja</span></li><li><b class="type-3d" data-color="summary">18h10</b> <span>lê o resumo</span></li><li class="last"><b class="type-3d" data-color="summary">18h30</b> <span>está em casa</span></li></ol></div>
+      </div>
+      <p class="note">Exemplo ilustrativo.</p>
+      <div class="crew" aria-hidden="true"><div class="slot accountant" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot summary" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+    <section class="scene steps-intro" data-scene="steps" id="como-funciona"><h2 class="type-3d"><span data-color="summary">Pronto em </span><span data-color="invoice">três passos.</span></h2></section>
+    <section class="scene step" data-scene="step-1">
+      <span class="number type-3d" aria-hidden="true">1</span>
+      <div class="explanation"><h3>Conversamos.</h3><p>Você mostra o que toma o seu tempo.</p></div>
+      <div class="crew"><div class="slot summary" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+    <section class="scene step" data-scene="step-2">
+      <span class="number type-3d" aria-hidden="true">2</span>
+      <div class="explanation"><h3>Montamos.</h3><p>Começamos pelas 3 tarefas que mais incomodam.</p></div>
+      <div class="crew"><div class="slot invoice" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot bill" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot terminal" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+    <section class="scene step" data-scene="step-3">
+      <span class="number type-3d" aria-hidden="true">3</span>
+      <div class="explanation"><h3>Você usa.</h3><p>Treinamos você no seu negócio, com os seus documentos.</p></div>
+      <div class="crew"><div class="slot accountant" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+    <section class="scene price" data-scene="price" id="preco">
+      <h2>Comece com R$ 390.</h2>
+      <p class="now"><b class="type-3d" data-color="terminal">R$ 390</b> na entrada.</p>
+      <p class="later"><b class="type-3d thin" data-color="invoice">R$ 390</b> no dia 30, só se você sentir resultado.</p>
+    </section>
+  </div></div>
+
+  <div class="flow">
+  <section class="offer-details">
+    <div class="deal">
+      <div class="included">
+        <h3>Inclui</h3>
+        <ul><li>3 tarefas montadas</li><li>Treino no seu negócio</li><li>2 meses de suporte no WhatsApp</li></ul>
+      </div>
+      <div class="deal-cta">
+        <p>Preço de lançamento para os 10 primeiros clientes.</p>
+        <a class="cta" href="/agendar" data-action="schedule" data-place="price">Marcar conversa grátis</a>
+      </div>
+    </div>
+    <div class="extra">
+      <p>Depois, o suporte é opcional: 12x de R$&nbsp;65 ou R$&nbsp;80 por mês.</p>
+      <p>O Grok Bot é pago à parte, direto ao fornecedor: <strong>a partir de US$ 30 por mês, cerca de R$ 176 com IOF</strong>, conforme o câmbio.</p>
+    </div>
+  </section>
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="photo"><div class="slot invoice" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><img class="portrait" src="/gustavo.webp" alt="Gustavo" width="1040" height="1300" loading="lazy" decoding="async"></div>
+    <div>
+      <h2 id="about-title">Prazer, Gustavo.</h2>
+      <p>Dono de negócio não devia passar a noite fazendo o que um agente faz em minutos. Criei a Fechou Dia para resolver isso.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="duvidas" aria-labelledby="faq-title">
+    <h2 id="faq-title">Dúvidas</h2>
+    <div class="slot terminal" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div>
+    <dl>
+      <div><dt>Preciso entender de tecnologia?</dt><dd><b>Não.</b> Nós montamos, treinamos você e tiramos dúvidas no WhatsApp.</dd></div>
+      <div><dt>Os agentes mexem no meu dinheiro?</dt><dd><b>Não.</b> Eles preparam e avisam. Pagar e aprovar é sempre com você.</dd></div>
+      <div><dt>E as minhas senhas?</dt><dd>A conta fica no seu nome e só você digita as senhas.</dd></div>
+      <div><dt>E se não der resultado?</dt><dd>Você não paga a segunda parte. Só precisa ter dado os acessos, feito o treino e usado por 30 dias. A entrada cobre a montagem e não é devolvida.</dd></div>
+      <div><dt>Já tenho contador. Preciso disso?</dt><dd>O seu contador continua. Ele passa a receber tudo mais organizado.</dd></div>
+      <div><dt>Vai substituir minha funcionária?</dt><dd><b>Não.</b> Os agentes tiram a parte repetitiva do trabalho.</dd></div>
+      <div><dt>Serve para o meu negócio?</dt><dd>Se você perde 3 horas ou mais por semana com trabalho de escritório, vale a conversa.</dd></div>
+    </dl>
+  </section>
+
+  </div>
+
+  <div class="act" id="act-2"><div class="pin">
+    <section class="scene closing" data-scene="closing">
+      <h2 class="type-3d"><span data-color="summary">Hoje dá </span><span data-color="invoice">para fechar </span><span data-color="bill">mais cedo.</span></h2>
+      <div class="offer">
+        <p class="lead">Conte o que toma o seu tempo. Nós dizemos se vale a pena.</p>
+        <a class="cta" href="/agendar" data-action="schedule" data-place="closing">Marcar conversa grátis</a>
+        <p class="whatsapp">Prefere WhatsApp? <a href="%WHATSAPP_URL%" data-action="whatsapp" data-place="closing">Chame aqui.</a></p>
+      </div>
+      <div class="row" aria-hidden="true"><div class="slot invoice" data-agent="invoice"><img src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot bill" data-agent="bill"><img src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot terminal" data-agent="terminal"><img src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot summary" data-agent="summary"><img src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480" loading="lazy"></div><div class="slot accountant" data-agent="accountant"><img src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480" loading="lazy"></div></div>
+    </section>
+  </div></div>
+</main>
+<footer>
+  <p>%NAME% · %CITY% · %CNPJ% · <a href="%PRIVACY_URL%" data-action="privacy" data-place="footer">Privacidade</a></p>
+  <p>Empresa independente, sem vínculo com a SpaceXSI. Grok e Grok Bot são marcas dos seus donos.</p>
+</footer>
+<div class="dock" role="region" aria-label="Marcar conversa"><a class="cta" href="/agendar" data-action="schedule" data-place="dock">Marcar conversa grátis</a></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+<p class="toast" role="status"></p>
+<script type="module" src="/src/journey/main.js"></script>
+</body>
+</html>

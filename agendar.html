@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcar conversa grátis | %NAME%</title>
+<meta name="description" content="Marcar conversa grátis. 30 minutos, sem compromisso.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/src/shared/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://app.cal.com" crossorigin>
+<link rel="stylesheet" href="/src/schedule/style.css">
+</head>
+<body>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header><a class="brand" href="/">%NAME%</a><a class="back" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Voltar</a></header>
+<main>
+  <div class="top">
+    <div>
+      <h1>Marcar conversa grátis</h1>
+      <p class="lead">30 minutos, sem compromisso.</p>
+    </div>
+    <div class="crew" aria-hidden="true"><img data-agent="bill" src="/src/shared/agents/icons/bill.svg" alt="" width="480" height="480"><img data-agent="invoice" src="/src/shared/agents/icons/invoice.svg" alt="" width="480" height="480"><img data-agent="terminal" src="/src/shared/agents/icons/terminal.svg" alt="" width="480" height="480"><img data-agent="summary" src="/src/shared/agents/icons/summary.svg" alt="" width="480" height="480"><img data-agent="accountant" src="/src/shared/agents/icons/accountant.svg" alt="" width="480" height="480"></div>
+  </div>
+  <div id="calendar" class="calendar" data-link="%SCHEDULE_URL%" aria-live="polite">
+    <p class="status">Carregando a agenda…</p>
+    <noscript><a class="cta" href="%SCHEDULE_URL%">Marcar conversa grátis</a></noscript>
+  </div>
+  <p class="whatsapp">Prefere WhatsApp? <a href="%WHATSAPP_URL%" data-action="whatsapp" data-place="schedule">Chame aqui.</a></p>
+</main>
+<p class="toast" role="status"></p>
+<script type="module" src="/src/schedule/main.js"></script>
+</body>
+</html>

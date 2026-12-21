@@ -1,0 +1,47 @@
+# %NAME%
+
+> Montamos agentes de IA que fazem as tarefas do dia a dia do seu negócio, do post à nota fiscal. Você não precisa entender de tecnologia.
+
+Site: %DOMAIN%/
+
+## Os agentes
+
+- Assistente: lê os e-mails, organiza a agenda e lembra do que você tem para fazer.
+- Radar: toda manhã, conta o que os concorrentes mudaram.
+- Notas: emite a nota, envia ao cliente e guarda.
+- Compras: cota com vários fornecedores e mostra o mais barato.
+- Marketing: cria os posts, publica quando você aprova e mostra o que deu resultado.
+
+Eles preparam. Você confere e aprova.
+
+## Como funciona
+
+1. Conversamos. Você mostra o que toma o seu tempo.
+2. Montamos. Começamos pelas 3 tarefas que mais incomodam.
+3. Você usa. Treinamos você no seu negócio, com os seus documentos.
+
+## Preço
+
+- R$ 390 na entrada.
+- R$ 390 no dia 30, só se você sentir resultado.
+- Inclui: 3 tarefas montadas, treino no seu negócio, 2 meses de suporte no WhatsApp.
+- Preço de lançamento para os 10 primeiros clientes.
+- Depois, o suporte é opcional: 12x de R$ 65 ou R$ 80 por mês.
+- O Grok Bot é pago à parte, direto ao fornecedor: a partir de US$ 30 por mês, cerca de R$ 176 com IOF, conforme o câmbio.
+
+## Dúvidas
+
+- Preciso entender de tecnologia? Não. Nós montamos, treinamos você e tiramos dúvidas no WhatsApp.
+- Os agentes mexem no meu dinheiro? Não. Eles preparam e avisam. Pagar e aprovar é sempre com você.
+- E as minhas senhas? A conta fica no seu nome e só você digita as senhas.
+- E se não der resultado? Você não paga a segunda parte. Só precisa ter dado os acessos, feito o treino e usado por 30 dias. A entrada cobre a montagem e não é devolvida.
+- Já tenho contador. Preciso disso? O seu contador continua. Ele passa a receber tudo mais organizado.
+- Vai substituir minha funcionária? Não. Os agentes tiram a parte repetitiva do trabalho.
+- Serve para o meu negócio? Se você perde 3 horas ou mais por semana com trabalho de escritório, vale a conversa.
+
+## Contato
+
+- Marcar conversa grátis (30 minutos, sem compromisso): %SCHEDULE_URL%
+- WhatsApp: %WHATSAPP_URL%
+
+Empresa independente, sem vínculo com a SpaceXSI. Grok e Grok Bot são marcas dos seus donos.

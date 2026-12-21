@@ -1,0 +1,173 @@
+@import '../shared/fonts/fonts.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+body {
+  min-height: 100svh;
+  padding: 0 clamp(20px, 4vw, 64px) 16px;
+  font:
+    400 1.125rem/1.45 Archivo,
+    'Archivo Fallback',
+    sans-serif;
+  background: #fff;
+  color: #000;
+}
+a {
+  color: inherit;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 56px;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-size: 1rem;
+  color: #4a4a4a;
+  text-decoration: none;
+}
+.back:hover {
+  color: #000;
+}
+.back svg {
+  width: 16px;
+  height: 16px;
+}
+.brand {
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-top: clamp(8px, 3.4svh, 44px);
+}
+h1 {
+  font-size: min(13vw, 10.5svh, 6rem);
+  font-weight: 800;
+  font-stretch: 74%;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+  text-wrap: balance;
+}
+.lead {
+  margin-top: 8px;
+  font-size: 1.125rem;
+}
+/* In 3D the agents are spread around the calendar (see stage.js).
+   Without it, the five stand together beside the title. */
+#stage {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px 40px;
+  flex-wrap: wrap;
+}
+.crew {
+  --unit: clamp(44px, 7.4vw, 104px);
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 6px;
+}
+.crew img {
+  width: var(--unit);
+  height: auto;
+  margin-left: calc(var(--unit) * -0.1);
+}
+.crew img:nth-child(1) {
+  width: calc(var(--unit) * 0.95);
+  margin-left: 0;
+}
+.crew img:nth-child(2) {
+  width: calc(var(--unit) * 1.5);
+}
+.crew img:nth-child(3) {
+  width: calc(var(--unit) * 0.85);
+}
+.crew img:nth-child(4) {
+  width: calc(var(--unit) * 1.15);
+}
+.crew img:nth-child(5) {
+  width: calc(var(--unit) * 1.7);
+}
+.webgl .crew {
+  display: none;
+}
+
+/* The room is kept from the start, so nothing jumps when the calendar arrives. */
+.calendar {
+  position: relative;
+  min-height: 560px;
+  margin-top: clamp(24px, 7svh, 80px);
+}
+.status {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: #4a4a4a;
+  text-align: center;
+}
+.status[hidden] {
+  display: none;
+}
+.cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 60px;
+  padding: 0 30px;
+  background: #000;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  text-decoration: none;
+  border-radius: 999px;
+}
+.whatsapp {
+  margin-top: 12px;
+  color: #4a4a4a;
+}
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  background: #000;
+  color: #fff;
+  font-size: 0.9375rem;
+  border-radius: 12px;
+  opacity: 0;
+  translate: -50% 12px;
+  pointer-events: none;
+  transition:
+    opacity 0.2s,
+    translate 0.2s;
+}
+.toast.on {
+  opacity: 1;
+  translate: -50%;
+}
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 4px;
+}

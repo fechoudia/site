@@ -1,0 +1,7 @@
+dist
+node_modules
+library
+package-lock.json
+*.html
+*.bin
+src/shared/agents/agents.json
