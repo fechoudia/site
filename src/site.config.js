@@ -2,7 +2,7 @@
 // While a value is in [brackets], the build warns that it is missing.
 export const site = {
   NAME: 'Fechou Dia',
-  DOMAIN: 'https://[DOMINIO]',
+  DOMAIN: 'https://fechoudia.com',
   SCHEDULE_URL: 'https://cal.com/gustavo-gebhardt-cl6umu/conversa',
   WHATSAPP_URL: '[LINK_WHATSAPP]', // e.g. https://wa.me/5548999999999
   PRIVACY_URL: '[LINK_PRIVACIDADE]',

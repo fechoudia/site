@@ -1,0 +1,16 @@
+.git
+.github
+.claude
+.impeccable
+.vercel
+.DS_Store
+.env*
+*.log
+*.md
+dist
+docs
+library
+node_modules
+tools
+Dockerfile
+.dockerignore

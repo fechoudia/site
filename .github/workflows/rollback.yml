@@ -1,0 +1,59 @@
+name: Rollback
+
+# Reverts the latest commit of the "production" branch, after the owner's
+# approval in the "production" environment (run it from main: the environment
+# only accepts main). Doco-CD then applies the previous image.
+on:
+  workflow_dispatch:
+    inputs:
+      head:
+        description: Short SHA of the current production commit (safety check)
+        required: true
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  revert:
+    runs-on: ubuntu-24.04
+    environment: production
+    permissions:
+      contents: read # the push uses DEPLOY_KEY
+    steps:
+      - name: Require the deploy key
+        env:
+          DEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}
+        run: |
+          if [ -z "$DEPLOY_KEY" ]; then
+            echo "::error::Secret DEPLOY_KEY is missing from the production environment (docs/deployment.md, GitHub settings)."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: production
+          fetch-depth: 2
+          ssh-key: ${{ secrets.DEPLOY_KEY }}
+      - name: Revert the latest deploy
+        env:
+          EXPECTED: ${{ inputs.head }}
+        run: |
+          head=$(git rev-parse HEAD)
+          case "$head" in "$EXPECTED"*) ;; *)
+            echo "::error::production is at ${head::7}, not $EXPECTED. Nothing changed."; exit 1;;
+          esac
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git revert --no-edit HEAD
+          git push origin HEAD:production
+          echo "REVERTED=${head::7}" >> "$GITHUB_ENV"
+          echo "IMAGE=$(sed -n 's/^ *image: //p' deploy/compose.yml)" >> "$GITHUB_ENV"
+      - name: Summary
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<MD
+          Reverted production commit **${REVERTED}**. Within about 5 minutes Doco-CD starts:
+
+          \`${IMAGE}\`
+          MD

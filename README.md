@@ -39,9 +39,11 @@ engines out (`noindex` and a closed `robots.txt`), so an unfinished page is neve
 
 ## Deploying
 
-The repository is ready for [Vercel](https://vercel.com): import it and deploy. `vercel.json` sets the
-build, clean URLs, long-lived caching for hashed assets and security headers. Any static host works with
-`npm run build` and the `dist/` folder.
+Every push to `main` builds a container image that waits for the owner's approval and then goes live on
+the server. See [docs/deployment.md](docs/deployment.md).
+
+The repository also works on [Vercel](https://vercel.com): `vercel.json` sets the build, clean URLs,
+long-lived caching for hashed assets and security headers. Keep `deploy/nginx.conf` in step with it.
 
 Every build also writes `robots.txt`, `sitemap.xml`, `llms.txt` and the structured data (business and
 FAQ) read by search engines and AI assistants. See `build/plugins.js`.
@@ -70,6 +72,8 @@ build/               Vite plugins: site values, inlined CSS, SEO files
 public/              files served as they are (icons, share image, photo)
 library/             all 25 characters: source crops, icons and 3D models
 tools/               scripts that generate assets, and a gallery of the library
+deploy/              container server settings, stack recipe and check script
+docs/                deployment notes
 ```
 
 ## Regenerating assets
