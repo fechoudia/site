@@ -44,7 +44,7 @@ for page in / /does-not-exist; do
   expect "$page" "$code" '^x-frame-options: DENY$'
   expect "$page" "$code" '^referrer-policy: strict-origin-when-cross-origin$'
   expect "$page" "$code" '^permissions-policy: camera=\(\), microphone=\(\), geolocation=\(\)$'
-  expect "$page" "$code" '^strict-transport-security: max-age=63072000$'
+  expect "$page" "$code" '^strict-transport-security: max-age=86400$'
 done
 
 # Every file the pages point to exists and is cached for a year.

@@ -39,6 +39,9 @@ nginx on the server terminates TLS and forwards `fechoudia.com` to `http://fecho
 requests, so the server must not add them again. HSTS leaves out `includeSubDomains` and `preload`,
 which `vercel.json` has, because they bind every subdomain and are hard to undo.
 
+HSTS starts at one day (`max-age=86400`) so the domain can still go back to a plain HTTP page. Raise it
+to `63072000` in `deploy/nginx.conf` and `deploy/check.sh` once the site is stable.
+
 ## GitHub settings
 
 On the free plan, artifact attestations and required reviewers only work in **public** repositories.
