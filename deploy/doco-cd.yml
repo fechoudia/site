@@ -1,0 +1,7 @@
+# Doco-CD deployment. Copied to .doco-cd.yml at the root of the "production"
+# branch by the Release workflow; Doco-CD polls only that branch.
+name: fechoudia
+working_dir: deploy
+compose_files:
+  - compose.yml
+timeout: 5m

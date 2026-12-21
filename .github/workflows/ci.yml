@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  pull_request:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  verify:
+    # Same architecture as the server, so the image tested here is the kind that runs there.
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npx prettier --check .
+      - run: npm audit --omit=dev
+      - name: Build the image
+        run: docker build -t site:ci .
+      - name: Start it with the production recipe
+        run: |
+          docker network create proxy
+          sed "s|__IMAGE__|site:ci|" deploy/compose.template.yml > "$RUNNER_TEMP/compose.yml"
+          docker compose -f "$RUNNER_TEMP/compose.yml" up --detach --wait --wait-timeout 90
+      - name: Check pages, redirects and headers
+        run: |
+          ip=$(docker inspect -f '{{.NetworkSettings.Networks.proxy.IPAddress}}' fechoudia)
+          deploy/check.sh "http://$ip:8080"
+      - name: Container logs
+        if: ${{ always() }}
+        run: docker logs fechoudia

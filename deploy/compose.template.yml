@@ -1,0 +1,32 @@
+# Production stack TEMPLATE. Changes to the recipe (limits, health check…) go
+# through a normal pull request on main.
+#
+# The Release workflow copies this file to deploy/compose.yml on the orphan
+# "production" branch, replacing __IMAGE__ with the approved image digest. That
+# commit is the deploy; Doco-CD on the server watches only that branch.
+# The site has no secrets, no environment variables and no data to keep.
+name: fechoudia
+
+services:
+  fechoudia:
+    image: __IMAGE__
+    container_name: fechoudia
+    restart: unless-stopped
+    user: '101:101'
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    networks: [proxy]
+    mem_limit: 64m
+    tmpfs:
+      - /tmp
+    healthcheck:
+      test: ['CMD', 'wget', '-qO', '/dev/null', 'http://127.0.0.1:8080/healthz']
+      interval: 30s
+      timeout: 5s
+      start_period: 5s
+      retries: 3
+
+networks:
+  proxy:
+    external: true
